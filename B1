@@ -1,0 +1,50 @@
+using System;
+using System.Drawing;
+using System.Windows.Forms;
+
+namespace SkupinaB_Uloha1
+{
+    public partial class Form1 : Form
+    {
+        public Form1()
+        {
+            InitializeComponent();
+            this.WindowState = FormWindowState.Maximized;
+            pictureBox1.Dock = DockStyle.Fill;
+            pictureBox1.Click += pictureBox1_Click;
+        }
+
+        private void pictureBox1_Click(object sender, EventArgs e)
+        {
+            using (Graphics g = pictureBox1.CreateGraphics())
+            {
+                // Hlavná kružnica (0, 0, 100, 100), žlté pero šírky 10, sivá výplň
+                using (Brush sedaVypln = new SolidBrush(Color.Gray))
+                using (Pen zltePero = new Pen(Color.Yellow, 10))
+                {
+                    g.FillEllipse(sedaVypln, 0, 0, 100, 100);
+                    g.DrawEllipse(zltePero, 0, 0, 100, 100);
+                }
+
+                // 4 kružnice: modré pero šírky 5, červená výplň
+                using (Brush cervenaVypln = new SolidBrush(Color.Red))
+                using (Pen modrePero = new Pen(Color.Blue, 5))
+                {
+                    Rectangle[] maleKruznice =
+                    {
+                        new Rectangle(0, 25, 50, 50),
+                        new Rectangle(25, 0, 50, 50),
+                        new Rectangle(50, 25, 50, 50),
+                        new Rectangle(25, 50, 50, 50)
+                    };
+
+                    foreach (Rectangle r in maleKruznice)
+                    {
+                        g.FillEllipse(cervenaVypln, r);
+                        g.DrawEllipse(modrePero, r);
+                    }
+                }
+            }
+        }
+    }
+}
