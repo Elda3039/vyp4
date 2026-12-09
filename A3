@@ -1,0 +1,26 @@
+using System.Drawing;
+using System.Windows.Forms;
+
+namespace SkupinaA_Uloha3
+{
+    public partial class Form1 : Form
+    {
+        public Form1()
+        {
+            InitializeComponent();
+            pictureBox1.MouseMove += pictureBox1_MouseMove;
+        }
+
+        private void pictureBox1_MouseMove(object sender, MouseEventArgs e)
+        {
+            int r = 30;
+            using (Graphics g = pictureBox1.CreateGraphics())
+            using (Brush modraVypln = new SolidBrush(Color.Blue))
+            using (Pen cervenePero = new Pen(Color.Red))
+            {
+                g.FillEllipse(modraVypln, e.X - r, e.Y - r, r * 2, r * 2);
+                g.DrawEllipse(cervenePero, e.X - r, e.Y - r, r * 2, r * 2);
+            }
+        }
+    }
+}
