@@ -1,0 +1,40 @@
+using System;
+using System.Drawing;
+using System.Windows.Forms;
+
+namespace SkupinaA_Uloha4
+{
+    public partial class Form1 : Form
+    {
+        public Form1()
+        {
+            InitializeComponent();
+            this.WindowState = FormWindowState.Maximized;
+            groupBox1.Dock = DockStyle.Top;
+            pictureBox1.Dock = DockStyle.Fill;
+            pictureBox1.BringToFront();
+            btnKresli.Click += btnKresli_Click;
+        }
+
+        private void btnKresli_Click(object sender, EventArgs e)
+        {
+            int pocet = (int)numPocet.Value;
+            int polomer = (int)numPolomer.Value;
+            int prirastokX = (int)numPrirastokX.Value;
+            int x = 0;
+            int y = 0;
+
+            using (Graphics g = pictureBox1.CreateGraphics())
+            using (Brush bielaVypln = new SolidBrush(Color.White))
+            using (Pen modrePero = new Pen(Color.Blue))
+            {
+                for (int i = 0; i < pocet; i++)
+                {
+                    int aktualnyX = x + i * prirastokX;
+                    g.FillEllipse(bielaVypln, aktualnyX, y, polomer * 2, polomer * 2);
+                    g.DrawEllipse(modrePero, aktualnyX, y, polomer * 2, polomer * 2);
+                }
+            }
+        }
+    }
+}
