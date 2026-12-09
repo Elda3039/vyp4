@@ -1,0 +1,42 @@
+using System;
+using System.Drawing;
+using System.Windows.Forms;
+
+namespace SkupinaB_Uloha4
+{
+    public partial class Form1 : Form
+    {
+        public Form1()
+        {
+            InitializeComponent();
+            this.WindowState = FormWindowState.Maximized;
+            groupBox1.Dock = DockStyle.Top;
+            pictureBox1.Dock = DockStyle.Fill;
+            pictureBox1.BringToFront();
+            btnKresli.Click += btnKresli_Click;
+        }
+
+        private void btnKresli_Click(object sender, EventArgs e)
+        {
+            int pocet = (int)numPocet.Value;
+            int strana = (int)numStrana.Value;
+            int prirastokX = (int)numPrirastokX.Value;
+            int prirastokY = (int)numPrirastokY.Value;
+            int x = 0;
+            int y = 0;
+
+            using (Graphics g = pictureBox1.CreateGraphics())
+            using (Brush bielaVypln = new SolidBrush(Color.White))
+            using (Pen zelenePero = new Pen(Color.Green))
+            {
+                for (int i = 0; i < pocet; i++)
+                {
+                    int aktualnyX = x + i * prirastokX;
+                    int aktualnyY = y + i * prirastokY;
+                    g.FillRectangle(bielaVypln, aktualnyX, aktualnyY, strana, strana);
+                    g.DrawRectangle(zelenePero, aktualnyX, aktualnyY, strana, strana);
+                }
+            }
+        }
+    }
+}
