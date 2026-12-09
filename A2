@@ -1,0 +1,37 @@
+using System;
+using System.Drawing;
+using System.Windows.Forms;
+
+namespace SkupinaA_Uloha2
+{
+    public partial class Form1 : Form
+    {
+        public Form1()
+        {
+            InitializeComponent();
+            pictureBox1.Click += pictureBox1_Click;
+        }
+
+        private void pictureBox1_Click(object sender, EventArgs e)
+        {
+            using (Graphics g = pictureBox1.CreateGraphics())
+            using (Pen pero = new Pen(Color.Black, 5))
+            {
+                // Písmeno T
+                g.DrawLine(pero, 20, 20, 80, 20);
+                g.DrawLine(pero, 50, 20, 50, 100);
+
+                // Písmeno M
+                g.DrawLine(pero, 100, 100, 100, 20);
+                g.DrawLine(pero, 100, 20, 130, 60);
+                g.DrawLine(pero, 130, 60, 160, 20);
+                g.DrawLine(pero, 160, 20, 160, 100);
+
+                // Písmeno A
+                g.DrawLine(pero, 180, 100, 210, 20);
+                g.DrawLine(pero, 210, 20, 240, 100);
+                g.DrawLine(pero, 191, 70, 229, 70);
+            }
+        }
+    }
+}
